@@ -128,7 +128,7 @@ curl -s https://APP/api/health/proxy                                   # clientI
 curl -s -H 'X-Forwarded-For: 203.0.113.9' https://APP/api/health/proxy # clientIp = still your IP
 ```
 
-**4. Confirm that spoofing cannot bypass the login limit.** Use a throwaway e-mail address that has no account. Eleven failed logins, each with a different forged address, must end with `429`:
+**4. Confirm that spoofing cannot bypass the login limit.** Use a throwaway email address that has no account. Eleven failed logins, each with a different forged address, must end with `429`:
 
 ```bash
 APP=https://APP; JAR=$(mktemp)
