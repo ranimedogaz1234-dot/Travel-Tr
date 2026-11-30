@@ -241,8 +241,6 @@ Security measures described in the project (see [`docs/SECURITE.md`](docs/SECURI
 
 <img src="docs/screenshots/11-mobile-accueil.png" alt="Mobile homepage" width="300">
 
-> The three screenshots under `docs/screenshots/` will display only if those image files exist in the repository.
-
 ## REST API
 
 All endpoints are prefixed with `/api`. Requests that modify data require the `X-XSRF-TOKEN` header.
