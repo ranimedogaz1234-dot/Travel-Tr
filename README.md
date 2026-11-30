@@ -133,7 +133,7 @@ cp backend/.env.example backend/.env
 | `SESSION_TTL_HOURS` | Session lifetime | `168` (7 days) |
 | `TRUST_PROXY` | Number of trusted reverse proxies | `0` |
 
-According to the project's configuration documentation, no manually supplied secret key is needed: session tokens are generated randomly, and only their hashes are stored. The SQLite database and demo catalog are created on first startup.
+No manually supplied secret key is needed: session tokens are generated randomly, and only their SHA-256 hashes are stored (see [docs/DEPLOYMENT.md](docs/DEPLOYMENT.md#configuration)). The SQLite database and demo catalog are created on first startup.
 
 > **Security reminder:** Everything bundled into the Angular frontend is publicly accessible. Never place secrets in frontend code.
 
