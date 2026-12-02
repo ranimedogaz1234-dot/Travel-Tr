@@ -63,8 +63,8 @@
 - [Node.js](https://nodejs.org) and [Express 5](https://expressjs.com)
 - [SQLite](https://sqlite.org) via the built-in `node:sqlite` module (no native compilation; prepared statements)
 - [Argon2id](https://github.com/ranisalt/node-argon2) for password hashing
-- [Zod](https://zod.dev) for input validation
-- `helmet` for security headers and Content Security Policy; `express-rate-limit` for rate limiting
+- [Zod 4](https://zod.dev) for input validation
+- [Helmet 8](https://helmetjs.github.io) for security headers and Content Security Policy; `express-rate-limit` for rate limiting
 - API tests using `node:test` and `supertest`
 
 **End-to-end testing:** `puppeteer-core` with headless Chrome.
