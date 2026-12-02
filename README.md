@@ -247,6 +247,7 @@ All endpoints are prefixed with `/api`. Requests that modify data require the `X
 
 | Method | Route | Access | Description |
 |---|---|---|---|
+| `GET` | `/health` | Public | Health check that also queries the database (used by Render) |
 | `POST` | `/auth/register` | Public | Register a new account |
 | `POST` | `/auth/login` | Public | Log in |
 | `POST` | `/auth/logout` | Public | Log out |
