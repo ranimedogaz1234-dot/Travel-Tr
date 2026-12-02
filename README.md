@@ -102,8 +102,8 @@ In development, Angular (`ng serve`, port 4200) forwards `/api` requests to the 
 **Requirements:** Node.js **22.22.3+** (22.x), **24.15.0+** (24.x) or **26+**, and npm.
 
 ```bash
-git clone https://github.com/ranimedogaz1234-dot/travel-tr.git
-cd travel-tr
+git clone https://github.com/ranimedogaz1234-dot/Travel-Tr.git
+cd Travel-Tr
 npm run install:all
 ```
 
