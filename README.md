@@ -92,7 +92,9 @@ travel-tr/
 │       ├── layout/              # Header and footer
 │       └── features/            # Feature-specific pages (.ts / .html / .scss)
 ├── e2e/                         # End-to-end tests (headless Chrome)
-└── docs/                        # Screenshots and security documentation
+├── docs/                        # Screenshots, deployment and security documentation
+├── .node-version                # Node.js version used by Render
+└── render.yaml                  # Render Blueprint (single free web service)
 ```
 
 In development, Angular (`ng serve`, port 4200) forwards `/api` requests to the backend (port 3000) using `proxy.conf.json`. In production, the backend also serves the compiled Angular app from the **same origin**, simplifying cookie and CSRF handling.
