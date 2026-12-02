@@ -102,8 +102,8 @@ In development, Angular (`ng serve`, port 4200) forwards `/api` requests to the 
 **Requirements:** Node.js **22.22.3+** (22.x), **24.15.0+** (24.x) or **26+**, and npm.
 
 ```bash
-git clone https://github.com/ranimedogaz1234-dot/travel-tr.git
-cd travel-tr
+git clone https://github.com/ranimedogaz1234-dot/Travel-Tr.git
+cd Travel-Tr
 npm run install:all
 ```
 
@@ -132,6 +132,8 @@ cp backend/.env.example backend/.env
 | `COOKIE_SECURE` | Restrict cookies to HTTPS | `true` in production |
 | `SESSION_TTL_HOURS` | Session lifetime | `168` (7 days) |
 | `TRUST_PROXY` | Number of trusted reverse proxies | `0` |
+| `PROXY_DIAGNOSTICS` | Temporarily enable `GET /api/health/proxy` while measuring `TRUST_PROXY` | `false` |
+| `FRONTEND_DIST` | Path to the Angular build served by the API (relative to `backend/`) | `../frontend/dist/travel-tr/browser` |
 
 No manually supplied secret key is needed: session tokens are generated randomly, and only their SHA-256 hashes are stored (see [docs/DEPLOYMENT.md](docs/DEPLOYMENT.md#configuration)). The SQLite database and demo catalog are created on first startup.
 
@@ -153,8 +155,8 @@ npm run dev:api
 npm run dev:web
 ```
 
-- Frontend: http://localhost:4200
-- Backend API: http://localhost:3000
+- Frontend: <http://localhost:4200>
+- Backend API: <http://localhost:3000>
 
 ### Production
 
@@ -168,7 +170,15 @@ npm run build
 NODE_ENV=production COOKIE_SECURE=true npm start
 ```
 
-For Windows CMD, set environment variables separately before running `npm start`. For real deployments, use HTTPS with a reverse proxy (such as Nginx or Caddy) and configure `TRUST_PROXY` appropriately.
+**Windows CMD:**
+
+```cmd
+set NODE_ENV=production
+set COOKIE_SECURE=true
+npm start
+```
+
+For real deployments, use HTTPS with a reverse proxy (such as Nginx or Caddy) and configure `TRUST_PROXY` appropriately.
 
 ### Deployment
 
