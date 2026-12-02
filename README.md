@@ -54,12 +54,14 @@
 
 ## Tech Stack
 
-**Frontend**
+### Frontend
+
 - [Angular 22](https://angular.dev): standalone components, signals, reactive forms, lazy-loaded routes, route guards, and HTTP interceptor
 - SCSS and self-hosted Inter and Poppins fonts (`@fontsource`)
 - Unit tests with Vitest (via `ng test`)
 
-**Backend**
+### Backend
+
 - [Node.js](https://nodejs.org) and [Express 5](https://expressjs.com)
 - [SQLite](https://sqlite.org) via the built-in `node:sqlite` module (no native compilation; prepared statements)
 - [Argon2id](https://github.com/ranisalt/node-argon2) for password hashing
@@ -67,7 +69,9 @@
 - `helmet` for security headers and Content Security Policy; `express-rate-limit` for rate limiting
 - API tests using `node:test` and `supertest`
 
-**End-to-end testing:** `puppeteer-core` with headless Chrome.
+### End-to-end testing
+
+`puppeteer-core` with headless Chrome.
 
 ## Architecture
 
