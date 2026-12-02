@@ -63,8 +63,8 @@
 - [Node.js](https://nodejs.org) and [Express 5](https://expressjs.com)
 - [SQLite](https://sqlite.org) via the built-in `node:sqlite` module (no native compilation; prepared statements)
 - [Argon2id](https://github.com/ranisalt/node-argon2) for password hashing
-- [Zod](https://zod.dev) for input validation
-- `helmet` for security headers and Content Security Policy; `express-rate-limit` for rate limiting
+- [Zod 4](https://zod.dev) for input validation
+- [Helmet 8](https://helmetjs.github.io) for security headers and Content Security Policy; `express-rate-limit` for rate limiting
 - API tests using `node:test` and `supertest`
 
 **End-to-end testing:** `puppeteer-core` with headless Chrome.
@@ -92,7 +92,9 @@ travel-tr/
 │       ├── layout/              # Header and footer
 │       └── features/            # Feature-specific pages (.ts / .html / .scss)
 ├── e2e/                         # End-to-end tests (headless Chrome)
-└── docs/                        # Screenshots and security documentation
+├── docs/                        # Screenshots, deployment and security documentation
+├── .node-version                # Node.js version used by Render
+└── render.yaml                  # Render Blueprint (single free web service)
 ```
 
 In development, Angular (`ng serve`, port 4200) forwards `/api` requests to the backend (port 3000) using `proxy.conf.json`. In production, the backend also serves the compiled Angular app from the **same origin**, simplifying cookie and CSRF handling.
@@ -213,7 +215,7 @@ Every push to `main` and every pull request runs [GitHub Actions](.github/workfl
 
 ## Security
 
-Security measures described in the project (see [`docs/SECURITE.md`](docs/SECURITE.md)):
+Security measures implemented in the project (details in French in [`docs/SECURITE.md`](docs/SECURITE.md)):
 
 - Password hashing with **Argon2id** instead of plaintext storage
 - Server-side sessions using **HttpOnly** cookies, `SameSite=Lax`, and `Secure` in production; SHA-256 hashes of session tokens stored server-side
@@ -257,6 +259,7 @@ All endpoints are prefixed with `/api`. Requests that modify data require the `X
 
 | Method | Route | Access | Description |
 |---|---|---|---|
+| `GET` | `/health` | Public | Health check that also queries the database (used by Render) |
 | `POST` | `/auth/register` | Public | Register a new account |
 | `POST` | `/auth/login` | Public | Log in |
 | `POST` | `/auth/logout` | Public | Log out |
