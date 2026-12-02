@@ -69,7 +69,7 @@
 - `helmet` for security headers and Content Security Policy; `express-rate-limit` for rate limiting
 - API tests using `node:test` and `supertest`
 
-### End-to-end testing
+### End-to-End Testing
 
 `puppeteer-core` with headless Chrome.
 
