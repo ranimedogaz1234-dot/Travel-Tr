@@ -54,7 +54,8 @@ L’application ne nécessite **aucune clé secrète** : les jetons de session e
 
 ## 6. Tests de sécurité automatisés
 
-Les tests d’API (`backend/test/api.test.js`) vérifient notamment :
+Les tests d’API ([`backend/test/api.test.js`](../backend/test/api.test.js)) vérifient notamment :
+
 - les en-têtes de sécurité et l’absence de `X-Powered-By` ;
 - le rejet des requêtes sans jeton CSRF ou avec un jeton invalide ;
 - le hachage Argon2id des mots de passe ;
