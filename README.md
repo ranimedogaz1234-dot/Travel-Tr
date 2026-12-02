@@ -168,7 +168,15 @@ npm run build
 NODE_ENV=production COOKIE_SECURE=true npm start
 ```
 
-For Windows CMD, set environment variables separately before running `npm start`. For real deployments, use HTTPS with a reverse proxy (such as Nginx or Caddy) and configure `TRUST_PROXY` appropriately.
+**Windows CMD:**
+
+```cmd
+set NODE_ENV=production
+set COOKIE_SECURE=true
+npm start
+```
+
+For real deployments, use HTTPS with a reverse proxy (such as Nginx or Caddy) and configure `TRUST_PROXY` appropriately.
 
 ### Deployment
 
