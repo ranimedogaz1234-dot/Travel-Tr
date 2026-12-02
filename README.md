@@ -153,8 +153,8 @@ npm run dev:api
 npm run dev:web
 ```
 
-- Frontend: http://localhost:4200
-- Backend API: http://localhost:3000
+- Frontend: <http://localhost:4200>
+- Backend API: <http://localhost:3000>
 
 ### Production
 
