@@ -205,7 +205,7 @@ Every push to `main` and every pull request runs [GitHub Actions](.github/workfl
 
 ## Security
 
-Security measures described in the project (see [`docs/SECURITE.md`](docs/SECURITE.md)):
+Security measures implemented in the project (details in French in [`docs/SECURITE.md`](docs/SECURITE.md)):
 
 - Password hashing with **Argon2id** instead of plaintext storage
 - Server-side sessions using **HttpOnly** cookies, `SameSite=Lax`, and `Secure` in production; SHA-256 hashes of session tokens stored server-side
