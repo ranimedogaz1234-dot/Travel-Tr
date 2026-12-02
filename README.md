@@ -132,6 +132,8 @@ cp backend/.env.example backend/.env
 | `COOKIE_SECURE` | Restrict cookies to HTTPS | `true` in production |
 | `SESSION_TTL_HOURS` | Session lifetime | `168` (7 days) |
 | `TRUST_PROXY` | Number of trusted reverse proxies | `0` |
+| `PROXY_DIAGNOSTICS` | Temporarily enable `GET /api/health/proxy` while measuring `TRUST_PROXY` | `false` |
+| `FRONTEND_DIST` | Path to the Angular build served by the API (relative to `backend/`) | `../frontend/dist/travel-tr/browser` |
 
 No manually supplied secret key is needed: session tokens are generated randomly, and only their SHA-256 hashes are stored (see [docs/DEPLOYMENT.md](docs/DEPLOYMENT.md#configuration)). The SQLite database and demo catalog are created on first startup.
 
