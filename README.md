@@ -28,7 +28,7 @@
 - [REST API](#rest-api)
 - [Credits](#credits)
 
-## Features
+## Features 
 
 | Page | Description |
 |---|---|
