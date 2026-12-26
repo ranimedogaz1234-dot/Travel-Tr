@@ -98,3 +98,22 @@ jobs:
             e2e-captures/
             api.log
           retention-days: 7
+
+  audit:
+    name: Dependency audit
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    steps:
+      - uses: actions/checkout@v7
+      - uses: actions/setup-node@v7
+        with:
+          node-version-file: .node-version
+      # npm audit reads each package-lock.json; no install is needed.
+      - name: Backend
+        run: npm --prefix backend audit --audit-level=high
+      - name: Frontend
+        if: ${{ !cancelled() }}
+        run: npm --prefix frontend audit --audit-level=high
+      - name: End-to-end tooling
+        if: ${{ !cancelled() }}
+        run: npm --prefix e2e audit --audit-level=high

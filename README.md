@@ -215,7 +215,7 @@ Scenarios cover navigation, search and filtering, registration, login/logout, bo
 
 ### Continuous integration
 
-Every push to `main` and every pull request runs [GitHub Actions](.github/workflows/ci.yml): the API tests, the Angular unit tests and production build, and then the 30 end-to-end scenarios in headless Chrome against the built app. CI uses the Node.js version in [`.node-version`](.node-version), the same one Render deploys with. Screenshots from the end-to-end run are uploaded as a workflow artifact.
+Every push to `main` and every pull request runs [GitHub Actions](.github/workflows/ci.yml): the API tests, the Angular unit tests and production build, and then the 30 end-to-end scenarios in headless Chrome against the built app. A separate job fails on high or critical `npm audit` findings in any of the three packages. CI uses the Node.js version in [`.node-version`](.node-version), the same one Render deploys with. Screenshots from the end-to-end run are uploaded as a workflow artifact.
 
 ## Security
 
