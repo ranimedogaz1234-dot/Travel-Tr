@@ -18,10 +18,10 @@ jobs:
     runs-on: ubuntu-latest
     timeout-minutes: 10
     steps:
-      - uses: actions/checkout@v4
-      - uses: actions/setup-node@v4
+      - uses: actions/checkout@v7
+      - uses: actions/setup-node@v7
         with:
-          node-version: 22
+          node-version-file: .node-version
           cache: npm
           cache-dependency-path: backend/package-lock.json
       - run: npm --prefix backend ci --no-audit --no-fund
@@ -32,16 +32,16 @@ jobs:
     runs-on: ubuntu-latest
     timeout-minutes: 15
     steps:
-      - uses: actions/checkout@v4
-      - uses: actions/setup-node@v4
+      - uses: actions/checkout@v7
+      - uses: actions/setup-node@v7
         with:
-          node-version: 22
+          node-version-file: .node-version
           cache: npm
           cache-dependency-path: frontend/package-lock.json
       - run: npm --prefix frontend ci --no-audit --no-fund
       - run: npm --prefix frontend test
       - run: npm --prefix frontend run build
-      - uses: actions/upload-artifact@v4
+      - uses: actions/upload-artifact@v7
         with:
           name: frontend-dist
           path: frontend/dist/travel-tr/browser
@@ -63,15 +63,15 @@ jobs:
       CHROME_PATH: /usr/bin/google-chrome
       SHOTS_DIR: ${{ github.workspace }}/e2e-captures/
     steps:
-      - uses: actions/checkout@v4
-      - uses: actions/setup-node@v4
+      - uses: actions/checkout@v7
+      - uses: actions/setup-node@v7
         with:
-          node-version: 22
+          node-version-file: .node-version
           cache: npm
           cache-dependency-path: |
             backend/package-lock.json
             e2e/package-lock.json
-      - uses: actions/download-artifact@v4
+      - uses: actions/download-artifact@v8
         with:
           name: frontend-dist
           path: frontend/dist/travel-tr/browser
@@ -91,10 +91,29 @@ jobs:
         run: npm --prefix e2e test
       - name: Upload screenshots and API log
         if: always()
-        uses: actions/upload-artifact@v4
+        uses: actions/upload-artifact@v7
         with:
           name: e2e-captures
           path: |
             e2e-captures/
             api.log
           retention-days: 7
+
+  audit:
+    name: Dependency audit
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    steps:
+      - uses: actions/checkout@v7
+      - uses: actions/setup-node@v7
+        with:
+          node-version-file: .node-version
+      # npm audit reads each package-lock.json; no install is needed.
+      - name: Backend
+        run: npm --prefix backend audit --audit-level=high
+      - name: Frontend
+        if: ${{ !cancelled() }}
+        run: npm --prefix frontend audit --audit-level=high
+      - name: End-to-end tooling
+        if: ${{ !cancelled() }}
+        run: npm --prefix e2e audit --audit-level=high
